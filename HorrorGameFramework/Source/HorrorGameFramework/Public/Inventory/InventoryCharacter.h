@@ -40,4 +40,5 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Dialogue") TObjectPtr<UDialogueSessionComponent> Dialogue;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Dialogue") TObjectPtr<UDialogueGameplayComponent> DialogueGameplay;
     virtual void OnInventory_Implementation() override;
+    virtual void OnToggleEquipment_Implementation() override;
 };

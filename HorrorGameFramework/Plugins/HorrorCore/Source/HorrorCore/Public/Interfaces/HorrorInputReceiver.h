@@ -23,6 +23,9 @@ public:
     UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Input")
     void OnInventory();
 
+    UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Input")
+    void OnToggleEquipment();
+
 
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void OnMove(const FInputActionValue& InputValue);

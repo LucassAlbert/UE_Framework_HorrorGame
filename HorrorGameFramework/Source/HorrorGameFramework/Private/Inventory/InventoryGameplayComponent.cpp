@@ -1,4 +1,5 @@
 #include "Inventory/InventoryGameplayComponent.h"
+#include "Inventory/InventoryFlashlight.h"
 #include "Inventory/InventoryScreen.h"
 #include "Inventory/InventoryDroppedItem.h"
 #include "InventoryComponent.h"
@@ -251,6 +252,12 @@ FInventoryResult UInventoryGameplayComponent::InspectSlot(int32 SlotIndex)
         return FInventoryResult::Failure(NSLOCTEXT("Inventory", "InspectionMissing", "O sistema de inspeção ainda não está conectado."));
     OnInspectRequested.Broadcast(Item);
     return FInventoryResult::Success();
+}
+
+void UInventoryGameplayComponent::ToggleEquippedFlashlight()
+{
+    if (AInventoryFlashlight* Flashlight = Cast<AInventoryFlashlight>(EquipmentActor); IsValid(Flashlight))
+        Flashlight->ToggleLight();
 }
 
 void UInventoryGameplayComponent::HandleInventoryChanged() { UpdateEquipment(); }

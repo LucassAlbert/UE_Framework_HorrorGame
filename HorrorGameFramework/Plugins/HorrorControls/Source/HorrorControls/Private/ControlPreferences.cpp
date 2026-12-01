@@ -74,6 +74,40 @@ bool UControlPreferencesDefinition::ValidatePreferences(const FHorrorControlPref
     }
     return true;
 }
+bool UControlPreferencesDefinition::CompleteSavedBindings(FHorrorControlPreferences& Value, FText& Error) const
+{
+    FHorrorControlPreferences Candidate = Value;
+    TSet<FKey> ReservedKeys;
+    for (const auto& Entry : Candidate.Bindings)
+        ReservedKeys.Add(Entry.Value);
+
+    for (const FHorrorBindingDefinition& Binding : Bindings)
+    {
+        if (Candidate.Bindings.Contains(Binding.Id))
+            continue;
+
+        FKey Key = Binding.DefaultKey;
+        if (ReservedKeys.Contains(Key))
+        {
+            // Keep previous remaps when a new default is already in use.
+            const auto* FreeDefault = Bindings.FindByPredicate([&](const FHorrorBindingDefinition& Other)
+            {
+                return Other.Device == Binding.Device && !ReservedKeys.Contains(Other.DefaultKey);
+            });
+            if (!FreeDefault)
+                return false;
+            Key = FreeDefault->DefaultKey;
+        }
+        Candidate.Bindings.Add(Binding.Id, Key);
+        ReservedKeys.Add(Key);
+    }
+
+    if (!ValidatePreferences(Candidate, Error))
+        return false;
+    Value = MoveTemp(Candidate);
+    return true;
+}
+
 bool UControlPreferencesDefinition::Remap(FHorrorControlPreferences& Value, FName Id, FKey Key, FText& Message) const
 {
     const auto* Binding = FindBinding(Id);

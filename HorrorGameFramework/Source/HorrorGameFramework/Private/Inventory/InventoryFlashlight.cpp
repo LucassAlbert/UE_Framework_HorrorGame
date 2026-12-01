@@ -15,3 +15,8 @@ AInventoryFlashlight::AInventoryFlashlight()
     Light->SetInnerConeAngle(12.f);
     Light->SetOuterConeAngle(28.f);
 }
+
+void AInventoryFlashlight::ToggleLight()
+{
+    Light->ToggleVisibility();
+}

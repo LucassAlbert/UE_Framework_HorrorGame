@@ -57,6 +57,7 @@ public:
     FInventoryResult CombineSlots(int32 FirstSlot, int32 SecondSlot);
     UFUNCTION(BlueprintCallable, Category = "Inventory")
     FInventoryResult InspectSlot(int32 SlotIndex);
+    void ToggleEquippedFlashlight();
     UInventoryComponent* GetInventory() const;
     void ReportResult(const FInventoryResult& Result);
     virtual void GatherSaveDependencies(TArray<FSoftObjectPath>& Paths) const override;

@@ -119,6 +119,8 @@ void AHorrorPlayerController::SetupInputComponent()
     if (LookAction) Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AHorrorPlayerController::Look);
     if (CrouchAction) Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHorrorPlayerController::Crouch);
     if (InventoryAction) Input->BindAction(InventoryAction, ETriggerEvent::Started, this, &AHorrorPlayerController::CallInventory);
+    if (ToggleEquipmentAction)
+        Input->BindAction(ToggleEquipmentAction, ETriggerEvent::Started, this, &AHorrorPlayerController::CallToggleEquipment);
     if (PauseGameAction) Input->BindAction(PauseGameAction, ETriggerEvent::Started, this, &AHorrorPlayerController::CallPauseGame);
 }
 
@@ -270,6 +272,16 @@ void AHorrorPlayerController::CallInventory(const FInputActionValue& InputValue)
     APawn* ControlledPawn = GetPawn();
     if (IsValid(ControlledPawn) && ControlledPawn->Implements<UHorrorInputReceiver>())
         IHorrorInputReceiver::Execute_OnInventory(ControlledPawn);
+}
+
+void AHorrorPlayerController::CallToggleEquipment()
+{
+    if (!IsGameplayFlowActive() || CurrentState != EPlayerControlState::Gameplay || InAnimation || IsMoveInputIgnored())
+        return;
+
+    APawn* ControlledPawn = GetPawn();
+    if (IsValid(ControlledPawn) && ControlledPawn->Implements<UHorrorInputReceiver>())
+        IHorrorInputReceiver::Execute_OnToggleEquipment(ControlledPawn);
 }
 
 void AHorrorPlayerController::ApplyControlPreferences()

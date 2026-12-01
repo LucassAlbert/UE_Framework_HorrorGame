@@ -37,6 +37,19 @@ bool FHorrorControlModelTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Sensitivity and inversion act independently on each axis"),UControlLookModifier::Transform(Mouse,FVector(3,4,0)).Equals(FVector(6,-2,0)));
     FHorrorLookPreferences Pad;Pad.SensitivityX=.25f;Pad.bInvertX=true;
     TestTrue(TEXT("Controller configuration does not reuse mouse values"),UControlLookModifier::Transform(Pad,FVector(4,3,0)).Equals(FVector(-1,3,0)));
+    auto Legacy = Definition->MakeDefaults();
+    TestTrue(TEXT("A previous profile can use the future flashlight key"),
+        Definition->Remap(Legacy, TEXT("Interact"), EKeys::F, Error));
+    Legacy.FieldOfView = 95.f;
+    auto* Flashlight = NewObject<UInputAction>();
+    Binding(TEXT("ToggleFlashlightKeyboard"), Flashlight, EKeys::F, EHorrorControlDevice::KeyboardMouse);
+    Binding(TEXT("ToggleFlashlightGamepad"), Flashlight, EKeys::Gamepad_DPad_Up, EHorrorControlDevice::Gamepad);
+    TestTrue(TEXT("An additive profile update completes old preferences"), Definition->CompleteSavedBindings(Legacy, Error));
+    TestTrue(TEXT("The previous remap and FOV survive a default collision"),
+        Legacy.Bindings.FindRef(TEXT("Interact")) == EKeys::F && Legacy.FieldOfView == 95.f);
+    TestTrue(TEXT("The new action uses a free key and the unchanged controller default"),
+        Legacy.Bindings.FindRef(TEXT("ToggleFlashlightKeyboard")) == EKeys::E
+        && Legacy.Bindings.FindRef(TEXT("ToggleFlashlightGamepad")) == EKeys::Gamepad_DPad_Up);
     return !HasAnyErrors();
 }
 #endif

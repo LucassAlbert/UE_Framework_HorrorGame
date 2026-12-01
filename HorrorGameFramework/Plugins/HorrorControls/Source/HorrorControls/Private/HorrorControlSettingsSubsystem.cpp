@@ -17,7 +17,7 @@ void UHorrorControlSettingsSubsystem::Initialize(FSubsystemCollectionBase& Colle
     if (!UGameplayStatics::DoesSaveGameExist(GetStorageSlot(), 0)) return;
     auto* Saved = Cast<UControlPreferencesSave>(UGameplayStatics::LoadGameFromSlot(GetStorageSlot(), 0));
     FText Error;
-    if (Saved && Saved->Version == 1 && Saved->ProfileId == Definition->ProfileId && Definition->ValidatePreferences(Saved->Preferences, Error))
+    if (Saved && Saved->Version == 1 && Saved->ProfileId == Definition->ProfileId && Definition->CompleteSavedBindings(Saved->Preferences, Error))
         Current = Applied = Saved->Preferences;
     else LoadError = NSLOCTEXT("Controls", "LoadFailed", "As preferências salvas não são compatíveis. Os padrões estão ativos; o arquivo só será substituído ao Aplicar.");
 }

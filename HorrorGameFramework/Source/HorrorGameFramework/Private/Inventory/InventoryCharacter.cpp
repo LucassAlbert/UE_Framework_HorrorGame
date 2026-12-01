@@ -25,3 +25,8 @@ AInventoryCharacter::AInventoryCharacter()
 }
 
 void AInventoryCharacter::OnInventory_Implementation() { InventoryGameplay->OpenInventory(); }
+
+void AInventoryCharacter::OnToggleEquipment_Implementation()
+{
+    InventoryGameplay->ToggleEquippedFlashlight();
+}

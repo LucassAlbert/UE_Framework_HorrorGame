@@ -59,6 +59,10 @@ protected:
     class UInputAction* InventoryAction;
     void CallInventory(const FInputActionValue& InputValue);
 
+    UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+    class UInputAction* ToggleEquipmentAction;
+    void CallToggleEquipment();
+
 
 	void HandleInteract(const FInputActionValue& InputValue);
 

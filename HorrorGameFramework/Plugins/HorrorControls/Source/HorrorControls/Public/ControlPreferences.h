@@ -58,6 +58,7 @@ public:
     FHorrorControlPreferences MakeDefaults() const;
     bool Validate(FText& Error) const;
     bool ValidatePreferences(const FHorrorControlPreferences& Value, FText& Error) const;
+    bool CompleteSavedBindings(FHorrorControlPreferences& Value, FText& Error) const;
     const FHorrorBindingDefinition* FindBinding(FName Id) const;
     static bool AcceptsKey(EHorrorControlDevice Device, FKey Key);
     bool Remap(FHorrorControlPreferences& Value, FName Id, FKey Key, FText& Message) const;
